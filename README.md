@@ -11,7 +11,7 @@ O objetivo principal é encontrar o melhor caminho de uma cidade de origem (ex: 
 1.  **Busca Gulosa (Greedy Best-First Search) - [Concluído]**
     *   Toma decisões baseadas exclusivamente na estimativa de distância até o objetivo.
     *   Fórmula: $f(n) = h(n)$
-2.  **Busca A* (A Estrela) - [Concluído]**
+2.  **Busca A\* (A Estrela) - [Concluído]**
     *   Avalia tanto o custo real acumulado do caminho percorrido quanto a estimativa até o destino, garantindo a rota ótima.
     *   Fórmula: $f(n) = g(n) + h(n)$
 
