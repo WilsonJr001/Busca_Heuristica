@@ -119,6 +119,18 @@ void imprimeCaminho(int cidadePai[], int idDestino, Cidade mapa[]) {
     cout << mapa[idDestino].nome;
 }
 
+void limpaMapa(Cidade mapa[]){
+    for(int i = 0; i < TOTAL_CIDADES; i++){
+        Vizinho *vizinhoAtual = mapa[i].comeco_lista;
+        while(vizinhoAtual != nullptr){
+            Vizinho *temp = vizinhoAtual;
+            vizinhoAtual = vizinhoAtual->prox;
+            delete temp;
+        }
+        mapa[i].comeco_lista = nullptr;
+    }
+}
+
 void buscaGulosa(Cidade mapa[], int idInicio, int idDestino){
     cout << "Iniciando busca Gulosa: " <<endl;
 
@@ -230,6 +242,12 @@ int main()
     buscaGulosa(mapa, ARAD, BUCHAREST);
     cout << endl;
     buscaAEstrela(mapa, ARAD, BUCHAREST);
+    cout << endl;
+    buscaGulosa(mapa, PITESTI, LUGOJ);
+    cout << endl;
+    buscaAEstrela(mapa, PITESTI, LUGOJ);
+
+    limpaMapa(mapa);
 
     return 0;
 }
