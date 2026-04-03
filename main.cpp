@@ -1,3 +1,4 @@
+#include <climits>
 #include <iostream>
 using namespace std;
 
@@ -110,12 +111,20 @@ void configuraMapa(Cidade mapa[])
     }
 }
 
-void buscaGulosa(Cidade mapa[], int idInicio, int idDestino)
-{
+void imprimeCaminho(int cidadePai[], int idDestino, Cidade mapa[]) {
+    if(cidadePai[idDestino] != -1){
+        imprimeCaminho(cidadePai, cidadePai[idDestino], mapa);
+        cout << " -> ";
+    }
+    cout << mapa[idDestino].nome;
+}
+
+void buscaGulosa(Cidade mapa[], int idInicio, int idDestino){
+    cout << "Iniciando busca Gulosa: " <<endl;
+
     int atual = idInicio;
     bool visitado[TOTAL_CIDADES] = {false};
 
-    cout << "Iniciando busca..." << endl;
 
     while (atual != idDestino)
     {
@@ -149,6 +158,68 @@ void buscaGulosa(Cidade mapa[], int idInicio, int idDestino)
     cout << mapa[idDestino].nome << " (Chegou ao destino!)" << endl;
 }
 
+void buscaAEstrela(Cidade mapa[], int idInicio, int idDestino){
+    cout << "Iniciando busca A*: " <<endl;
+
+    int custoG[TOTAL_CIDADES];
+    int custoF[TOTAL_CIDADES];
+    int cidadePai[TOTAL_CIDADES];
+    bool visitado[TOTAL_CIDADES] = {false};
+    bool naFronteira[TOTAL_CIDADES] = {false};
+
+    for(int i = 0; i < TOTAL_CIDADES; i++){
+        custoG[i] = INT_MAX;
+        custoF[i] = INT_MAX;
+        cidadePai[i] = -1;
+    }
+    custoG[idInicio] = 0;
+    custoF[idInicio] = mapa[idInicio].heuristica;
+    naFronteira[idInicio] = true;
+
+    while(true){
+        int atual = -1;
+        int menorF = INT_MAX;
+
+        for(int i = 0; i < TOTAL_CIDADES; i++){
+            if(naFronteira[i] && custoF[i] < menorF){
+                menorF = custoF[i];
+                atual = i;
+            }
+        }
+        if(atual == -1){
+            cout << endl << "Falha ao encontrar caminho!" << endl;
+            return;
+        }
+
+        if(atual == idDestino){
+            imprimeCaminho(cidadePai, idDestino, mapa);
+            cout << " (Chegou ao destino!)" << endl;
+            return;
+        }
+
+        naFronteira[atual] = false;
+        visitado[atual] = true;
+
+        Vizinho *vizinnhoAtual = mapa[atual].comeco_lista;
+        while (vizinnhoAtual != nullptr){
+            int idVizinho = vizinnhoAtual->idCidade;
+
+            if(!visitado[idVizinho]){
+                int custoTentativaG = custoG[atual] + vizinnhoAtual->custo;
+
+                if(custoTentativaG  < custoG[idVizinho]){
+                    cidadePai[idVizinho] = atual;
+                    custoG[idVizinho] = custoTentativaG;
+                    custoF[idVizinho] = custoTentativaG + mapa[idVizinho].heuristica;
+                    naFronteira[idVizinho] = true;
+                }
+            }
+            vizinnhoAtual = vizinnhoAtual->prox;
+        }
+    }
+
+}
+
 int main()
 {
     Cidade mapa[20]; // o indice do vetor representa o id da cidade
@@ -157,9 +228,8 @@ int main()
     cout << "Mapa configurado com sucesso!" << endl;
 
     buscaGulosa(mapa, ARAD, BUCHAREST);
-
-    for (int i = 0; i < 20; i++)
-        mapa[i].comeco_lista = nullptr;
+    cout << endl;
+    buscaAEstrela(mapa, ARAD, BUCHAREST);
 
     return 0;
 }
