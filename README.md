@@ -11,7 +11,7 @@ O objetivo principal é encontrar o melhor caminho de uma cidade de origem (ex: 
 1.  **Busca Gulosa (Greedy Best-First Search) - [Concluído]**
     *   Toma decisões baseadas exclusivamente na estimativa de distância até o objetivo.
     *   Fórmula: $f(n) = h(n)$
-2.  **Busca A* (A Estrela) - [Em Desenvolvimento]**
+2.  **Busca A* (A Estrela) - [Concluído]**
     *   Avalia tanto o custo real acumulado do caminho percorrido quanto a estimativa até o destino, garantindo a rota ótima.
     *   Fórmula: $f(n) = g(n) + h(n)$
 
@@ -21,7 +21,7 @@ O código foi inteiramente escrito em **C++ Puro**, com foco em eficiência e co
 
 Para demonstrar o funcionamento interno das estruturas de dados, o grafo foi construído do zero **sem a utilização de bibliotecas de alto nível da STL** (como `<vector>`, `<map>` ou `<queue>`).
 
-*   **Estrutura do Grafo:** Implementado através de um array de structs `Cidade`, onde cada cidade possui um ponteiro para uma **lista encadeada simples** (`Vizinho`) representando suas arestas.
+*   **Estrutura do Grafo:** Implementado através de um array estático de structs `Cidade`, onde cada cidade possui um ponteiro para uma **lista encadeada simples** (`Vizinho`) representando suas arestas.
 *   **Mapeamento Otimizado:** Uso de `enum` associado a arrays constantes para indexação em tempo $O(1)$, prevenindo uso excessivo de memória e processamento de strings.
 *   **Dados:**
     *   $g(n)$: Distância real entre as cidades (custo da aresta).
